@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# regenarch.fyi
 
-## Getting Started
+> Affordable housing, built on land that pays itself off.
 
-First, run the development server:
+A turnkey intake system for **regenerative architecture** — pairing landowners
+with patient capital and a build/design partner network. Sonoma County pilot,
+$50M target fund.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Built at the **Oakland 19th St hackathon, April 2026** with [OpenClawCode](https://openclawcode.org).
+
+---
+
+## What this is
+
+Two-path intake + (planned) AI-powered qualification system:
+
+- **Landing page** — pitches the turnkey solution (housing + regenerative
+  design + soil management) and the asset class for capital partners.
+- **Path 01 — `/landowner`** — questionnaire for farmers (100+ acres),
+  legacy landowners, family land trusts.
+- **Path 02 — `/partner`** — single catch-all for investors, real estate
+  agents, ADU companies, construction firms, and architects. The form
+  conditionally branches based on partner type.
+
+Submissions currently log to console and show a thank-you state. The next
+layer (AI qualification → categorized CRM output) plugs in here.
+
+## The four pillars
+
+For landowners:
+
+1. **Affordable housing** on a 99-year ground lease (no land cost in the build)
+2. **Regenerative design** integrated with the housing
+3. **Legacy soil management** that adds long-term value to the property
+
+For capital:
+
+4. A **multi-generational land asset class** for HNW capital seeking patient holds.
+
+## Stack
+
+- **Next.js 16** (App Router, Turbopack)
+- **TypeScript**
+- **Material UI v7** with a custom earth-tone theme (`lib/theme.ts`)
+- **Tailwind v4** (kept around for utility, not load-bearing)
+- Built with **OpenClawCode** at the hackathon
+
+## Project layout
+
+```
+app/
+  layout.tsx          root layout, MUI ThemeRegistry mount
+  page.tsx            landing page
+  landowner/page.tsx  landowner questionnaire
+  partner/page.tsx    partner questionnaire (with conditional sections)
+components/
+  Header.tsx          shared sticky header
+  Footer.tsx          shared footer (OpenClawCode credit)
+  ThemeRegistry.tsx   client-side MUI theme wrapper
+lib/
+  theme.ts            MUI theme: earth palette + Geist + radius/typography
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open http://localhost:3000.
 
-## Learn More
+## Demo flow (60 seconds)
 
-To learn more about Next.js, take a look at the following resources:
+1. Land on `/`, scroll the four pillars + the math.
+2. Click **"I own land"** → fill as a farmer with 120 acres, 10 allocable.
+3. Submit → thank-you screen. (Console logs the structured payload.)
+4. Back to `/`, click **"I want to partner"** → pick "Financial partner" →
+   note the form swaps in investor-specific fields (ticket size, horizon).
+5. Submit.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What's next (post-hackathon)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Wire submissions to the AI qualification layer (categorize, score, draft
+  follow-up email).
+- Persist to Google Sheets / CRM as the operational spine.
+- Optional: rent calculator on the landing page as a top-of-funnel hook.
+- Eventually: bioremediation services (parked, out of hackathon scope).
